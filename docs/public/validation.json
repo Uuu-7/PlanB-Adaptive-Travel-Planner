@@ -1,0 +1,54 @@
+{
+  "productVersion": "2.1.0",
+  "featureFreeze": true,
+  "checkedOn": "2026-12-07",
+  "node": "v24.12.0",
+  "npm": "11.6.2",
+  "dependencyInstall": "npm ci passed; npm audit reported 0 vulnerabilities",
+  "automatedTests": {
+    "files": 4,
+    "passed": 34,
+    "command": "npm test"
+  },
+  "typecheck": {
+    "passed": true,
+    "command": "npx tsc -b --pretty false"
+  },
+  "productionBuild": {
+    "passed": true,
+    "command": "npm run build"
+  },
+  "browser": {
+    "passedGroups": 22,
+    "normalPathErrors": [],
+    "staticSubpath": "/PlanB-Adaptive-Travel-Planner/",
+    "groups": [
+      "Landing without login",
+      "Unknown coordinates do not block custom creation, timeline, replanning, apply or undo",
+      "Custom future journey with independent fixed event and no demo guidance",
+      "Real map visits preserve separate Tehran IDs, status and bidirectional timeline/detail selection",
+      "Reliable text updates controls and live summary; ambiguous text is not inferred and structured edits recover",
+      "Changed-union overview expands; route, Diff and sticky actions update from the selected candidate without artificial path changes",
+      "Changed stays appear first; unchanged stays expand to the full itinerary",
+      "Real-time alternative diff, removed destinations and soft constraint disclosure",
+      "Cancel preserves source",
+      "Apply, refresh persistence and undo snapshot",
+      "Future priority, lock, unlock and reset",
+      "A new lock in another tab invalidates existing candidate plans",
+      "Conflict preserves source and actionable reduction",
+      "Mobile map has full-size stay selectors and keeps duplicate visit selection linked to details",
+      "Mobile journey and compare without horizontal overflow",
+      "Mobile apply and undo controls",
+      "All comparison columns match the actually applied candidates: cities, stays, removals, deltas, affected stays and commitments",
+      "Date-only shifts remain visible; returning to Request invalidates old candidates and regenerates the new duration",
+      "A single feasible candidate renders one real comparison column",
+      "Ended journey disables replanning and historical editing",
+      "Intentionally blocked local map chunk falls back; timeline, replanning, apply and undo remain usable",
+      "No browser console or page errors"
+    ],
+    "intentionalMapFailureTest": true
+  },
+  "publishedScreenshots": 9,
+  "liveDemoDeployed": false,
+  "note": "Engineering validation only; no usability, safety or commercial outcome claims."
+}
