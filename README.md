@@ -10,7 +10,9 @@ An interactive travel decision-support tool featuring constraint-aware itinerary
 
 `React` · `TypeScript` · `Vite` · `Tailwind CSS` · `Lucide React` · `Vitest` · `Playwright`
 
-**Release: V2.1 / v2.1.0.** Product features are frozen. **Live Demo: not deployed yet.** No hosted demo URL is available; [run it locally](#getting-started). Deployment will be a separate, explicitly authorized step.
+**Live Demo:** [https://uuu-7.github.io/PlanB-Adaptive-Travel-Planner/](https://uuu-7.github.io/PlanB-Adaptive-Travel-Planner/)
+
+**Release: V2.1 / v2.1.0.** Product features are frozen. The GitHub Pages demo is public and requires no account. You can also [run it locally](#getting-started).
 
 [Overview](#product-overview) · [Problem](#the-problem) · [Demo](#product-demo) · [User journey](#core-user-journey) · [Mechanisms](#product-mechanisms) · [Evolution](#product-evolution) · [Design decisions](#design-decisions) · [AI collaboration](#ai-assisted-development) · [Architecture](#technical-architecture) · [Validation](#validation) · [Structure](#project-structure) · [Run locally](#getting-started) · [Deployment](#deployment) · [Limitations](#known-limitations) · [Attribution](#data-and-assets) · [Author](#author)
 
@@ -35,7 +37,7 @@ The built-in fictional scenario makes that problem concrete: a traveler in Isfah
 <a id="product-demo"></a>
 ## Product demo
 
-The screenshots below were captured from the running V2.1 production build. Both READMEs use the same image files. No live service or deployment is implied.
+The screenshots below were captured from the running V2.1 production build. Both READMEs use the same image files. The live demo uses the same frozen features; sample arrangements remain fictional and there is no real-time travel service.
 
 ![Plan B landing page](docs/v2.1/screenshots/01-landing.png)
 
@@ -184,6 +186,7 @@ Normal browser paths reported no captured console or page errors. A separate fau
 
 ```text
 .
+├── .github/workflows/deploy.yml
 ├── src/
 │   ├── App.tsx
 │   ├── main.tsx
@@ -251,16 +254,16 @@ Fresh browser evidence goes to ignored `test-results/browser/`; deployment check
 <a id="deployment"></a>
 ## Deployment
 
-**Static-deployment ready; not deployed.** GitHub publication does not enable GitHub Pages or create a live demo.
+**Live on GitHub Pages.** The public demo is available at the URL above. The checked-in [deployment workflow](.github/workflows/deploy.yml) runs on pushes to `main` and on manual dispatch.
 
-Build with `npm ci` and `npm run build`, then publish **only `dist/`** when deployment is authorized. Vite uses relative asset paths (`base: './'`); the map chunk is included. Pages are client-side views of one entry URL, with no server-side routing or individual-page deep links.
+The workflow uses Node.js 24 and runs `npm ci`, TypeScript checks, automated tests, and `npm run build` before uploading **only `dist/`**. A separate job deploys with Pages and OIDC permissions. Vite uses relative asset paths (`base: './'`); the map chunk is included. Pages are client-side views of one entry URL, with no server-side routing or individual-page deep links.
 
 | Host | Build | Output |
 |---|---|---|
 | GitHub Pages | `npm ci` then `npm run build` | Contents of `dist/` |
 | Vercel / Netlify | `npm ci` then `npm run build` | `dist` |
 
-[Deployment notes](docs/public/DEPLOYMENT.md) explain the repository subpath, refresh behavior, release checks, and why publishing must remain a separate action. Both READMEs must receive the same real Live Demo URL after a future deployment.
+[Deployment notes](docs/public/DEPLOYMENT.md) explain the repository subpath, refresh behavior, and workflow permissions. [Production verification](docs/public/PRODUCTION_DEPLOYMENT.md) records the real public-access checks. Both READMEs point to the same live URL. The original `v2.1.0` tag is unchanged; deployment commits only add configuration and documentation.
 
 <a id="known-limitations"></a>
 ## Known limitations

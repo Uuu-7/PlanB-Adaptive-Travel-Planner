@@ -12,7 +12,9 @@
 
 `React` · `TypeScript` · `Vite` · `Tailwind CSS` · `Lucide React` · `Vitest` · `Playwright`
 
-**发布版本：V2.1 / v2.1.0。** 产品功能已冻结。**Live Demo：尚未部署。** 当前没有在线体验地址，可以先[本地运行](#getting-started)。网站部署将在另行明确授权后进行。
+**在线体验：** [https://uuu-7.github.io/PlanB-Adaptive-Travel-Planner/](https://uuu-7.github.io/PlanB-Adaptive-Travel-Planner/)
+
+**发布版本：V2.1 / v2.1.0。** 产品功能已冻结。GitHub Pages Demo 已公开，无需账户，也可以[本地运行](#getting-started)。
 
 [产品介绍](#product-overview) · [需求洞察](#the-problem) · [产品演示](#product-demo) · [核心流程](#core-user-journey) · [四大机制](#product-mechanisms) · [版本迭代](#product-evolution) · [设计取舍](#design-decisions) · [AI 协作](#ai-assisted-development) · [技术架构](#technical-architecture) · [验证结果](#validation) · [目录结构](#project-structure) · [本地运行](#getting-started) · [部署说明](#deployment) · [已知局限](#known-limitations) · [数据与素材](#data-and-assets) · [作者](#author)
 
@@ -37,7 +39,7 @@ Plan B 的核心是 **Travel Replanning**：局部调整既有行程，保留重
 <a id="product-demo"></a>
 ## 产品演示
 
-以下截图来自实际运行的 V2.1 生产构建。中英文 README 共用同一套图片，不暗示网站已经部署或提供实时服务。
+以下截图来自实际运行的 V2.1 生产构建。中英文 README 共用同一套图片。在线 Demo 使用相同冻结功能；示例安排仍为虚构，不提供实时旅行服务。
 
 ![Plan B 品牌首页](docs/v2.1/screenshots/01-landing.png)
 
@@ -186,6 +188,7 @@ Codex 提出具体实现建议，生成前端、交互逻辑、规则规划引�
 
 ```text
 .
+├── .github/workflows/deploy.yml
 ├── src/
 │   ├── App.tsx
 │   ├── main.tsx
@@ -253,16 +256,16 @@ node scripts/check-deployment.mjs
 <a id="deployment"></a>
 ## 部署说明
 
-**具备静态部署条件，尚未部署。** 上传 GitHub 不会自动启用 GitHub Pages，也不等于已有在线 Demo。
+**已部署至 GitHub Pages。** 公开 Demo 地址见文档顶部。[部署工作流](.github/workflows/deploy.yml)会在 `main` 分支推送及手动触发时运行。
 
-在获得部署授权后，执行 `npm ci`、`npm run build`，仅发布 **`dist/`**。Vite 使用相对资源路径 `base: './'`，地图代码块随产物提供。各页面是同一入口 URL 内的客户端视图，不依赖服务器端路由，也没有单独页面的深链接。
+工作流使用 Node.js 24，先执行 `npm ci`、TypeScript 检查、自动化测试和 `npm run build`，再仅上传 **`dist/`**，由独立任务使用 Pages 与 OIDC 权限部署。Vite 使用相对资源路径 `base: './'`，地图代码块随产物提供。各页面是同一入口 URL 内的客户端视图，不依赖服务器端路由，也没有单独页面的深链接。
 
 | 平台 | 构建 | 公开产物 |
 |---|---|---|
 | GitHub Pages | `npm ci` 后 `npm run build` | `dist/` 内容 |
 | Vercel / Netlify | `npm ci` 后 `npm run build` | `dist` |
 
-[部署说明](docs/public/DEPLOYMENT.md)记录了子路径、刷新、发布检查和单独授权边界。将来完成真实部署后，必须同步更新两份 README 中的 Live Demo 地址。
+[部署说明](docs/public/DEPLOYMENT.md)记录了子路径、刷新和工作流权限，[生产验证记录](docs/public/PRODUCTION_DEPLOYMENT.md)保留实际未登录访问结果。两份 README 已指向相同在线地址。原 `v2.1.0` 标签保持不变，部署提交只增加配置与文档。
 
 <a id="known-limitations"></a>
 ## 已知局限
